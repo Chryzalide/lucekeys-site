@@ -121,6 +121,7 @@ else
       local required="$2"
       local asset_url
       asset_url="$(node -e '
+        const fs = require("fs");
         const data = JSON.parse(fs.readFileSync(0, "utf8"));
         const match = (data.assets || []).find(a => a.name === process.argv[1]);
         if (match) process.stdout.write(match.url);
