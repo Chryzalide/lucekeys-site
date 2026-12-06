@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0e14" />
+    <title>LuceKeys — Apprentissage guidé du piano par ruban LED (61, 88 touches &amp; acoustique)</title>
+    <meta
+      name="description"
+      content="LuceKeys : système open-source sans soudure pour guider votre piano (61 touches, 88 touches et bientôt piano acoustique par micro) avec ESP32-S3, WS2812B et PWA locale."
+    />
+    <link rel="canonical" href="https://lucekeys.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="LuceKeys — Apprentissage guidé du piano par ruban LED" />
+    <meta
+      property="og:description"
+      content="Open-source, sans soudure, Smart Fit 61/88 touches, Mode Zen &amp; Studio, flasher 1-clic WebSerial et compatibilité piano acoustique par micro."
+    />
+    <meta property="og:url" content="https://lucekeys.com/" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/scripts/nav.ts"></script>
+    <script type="module" src="/src/scripts/led-preview.ts"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="#content" class="skip-link visually-hidden">Aller au contenu principal</a>
+      <div class="container header-inner">
+        <a class="site-logo" href="/">
+          <img src="/icon.svg" alt="" width="32" height="32" />
+          <span>LuceKeys</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Principale">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="/" aria-current="page">Accueil</a></li>
+            <li><a href="/guide">Guide DIY &amp; BOM</a></li>
+            <li><a href="/flash">Flasher 1-clic</a></li>
+            <li>
+              <a href="https://github.com/Chryzalide/lucekeys" target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a class="nav-cta" href="https://app.lucekeys.com">Ouvrir la PWA</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">Open-Source MIT &amp; Apache-2.0 • Sans aucune soudure</p>
+            <h1 id="content" tabindex="-1">Apprenez le piano sous la lumière exacte de vos touches.</h1>
+            <p class="lead">
+              <strong>LuceKeys</strong> associe une application Web PWA 100&nbsp;% locale (<code>app.lucekeys.com</code>)
+              à un ruban LED <code>WS2812B</code> piloté par <code>ESP32-S3</code>. Posez le ruban en 10 minutes
+              sans fer à souder sur clavier <strong>61 touches</strong>, <strong>88 touches</strong> — et bientôt sur
+              <strong>piano acoustique via micro</strong>.
+            </p>
+            <div class="button-row">
+              <a class="btn btn-primary" href="https://app.lucekeys.com">Lancer la PWA</a>
+              <a class="btn btn-secondary" href="/flash">Flasher l'ESP32-S3 (1 clic)</a>
+              <a class="btn btn-secondary" href="/guide">Guide DIY &amp; BOM</a>
+              <a
+                class="btn btn-kofi"
+                href="https://ko-fi.com/souryan"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Soutenir sur Ko-fi
+              </a>
+            </div>
+          </div>
+
+          <aside class="led-demo" data-led-demo aria-label="Simulateur interactif du ruban LED LuceKeys">
+            <div class="led-demo-controls" role="group" aria-label="Choisir un profil de piano">
+              <button type="button" class="led-mode-btn" data-preset="startone" aria-pressed="true">
+                61 touches (Smart Fit)
+              </button>
+              <button type="button" class="led-mode-btn" data-preset="yamaha" aria-pressed="false">
+                88 touches (Arius)
+              </button>
+              <button type="button" class="led-mode-btn" data-preset="acoustic" aria-pressed="false">
+                Acoustique (Micro)
+              </button>
+            </div>
+
+            <div class="led-strip-bar" aria-hidden="true">
+              <span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span>
+              <span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span>
+              <span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span>
+              <span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span>
+              <span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span>
+              <span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span>
+              <span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span>
+              <span class="led-dot"></span><span class="led-dot"></span><span class="led-dot"></span>
+            </div>
+
+            <div class="piano-mini-keys" aria-hidden="true">
+              <span class="piano-key-w"></span><span class="piano-key-w"></span><span class="piano-key-w"></span>
+              <span class="piano-key-w"></span><span class="piano-key-w"></span><span class="piano-key-w"></span>
+              <span class="piano-key-w"></span><span class="piano-key-w"></span><span class="piano-key-w"></span>
+              <span class="piano-key-w"></span><span class="piano-key-w"></span><span class="piano-key-w"></span>
+              <span class="piano-key-w"></span><span class="piano-key-w"></span>
+            </div>
+
+            <div class="led-legend">
+              <span class="legend-item">
+                <span class="legend-swatch" style="background: var(--accent-cyan)"></span> Main Gauche
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch" style="background: var(--accent-amber)"></span> Main Droite
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch" style="background: var(--accent-emerald)"></span> Note validée
+              </span>
+            </div>
+
+            <p data-led-caption style="margin-block-end: 0; font-size: 0.92rem;">
+              Startone MK-300 (61 touches, ~122 LEDs) : Smart Fit adapte automatiquement les partitions 88 touches sans modifier le fichier source.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="multi-pianos">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Compatibilité universelle</p>
+            <h2>Pensé pour tous les claviers — numériques, anciens DIN et acoustiques</h2>
+            <p>
+              Conçu et validé sur deux configurations réelles très différentes, puis étendu pour fonctionner
+              sans aucun câble MIDI sur piano droit ou à queue.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card card-accent-cyan">
+              <span class="tag tag-cyan">61 touches • Smart Fit</span>
+              <h3>Claviers compacts (ex. Startone MK-300)</h3>
+              <p>
+                Plage <code>C2–C7</code> (~84 cm, ~122 LEDs). L'algorithme non destructif <strong>Smart Fit</strong>
+                replie automatiquement les notes hors plage des partitions 88 touches vers les octaves jouables
+                sans altérer le fichier original.
+              </p>
+            </article>
+
+            <article class="card card-accent-amber">
+              <span class="tag tag-amber">88 touches • MIDI USB ou DIN</span>
+              <h3>Pianos meubles (ex. Yamaha Arius)</h3>
+              <p>
+                Plage complète <code>A0–C8</code> (~122 cm, ~176 LEDs). Compatible USB-B natif et prises rondes
+                <strong>MIDI DIN 5 broches</strong> via interface USB-C Class-Compliant (<code>DOREMiDi MTU-11</code>),
+                avec calibration géométrique en 2 clics.
+              </p>
+            </article>
+
+            <article class="card card-accent-emerald">
+              <span class="tag tag-emerald">Phase 3 / 5 • Sans câble MIDI</span>
+              <h3>Pianos acoustiques (via Micro) &amp; Safari iPadOS</h3>
+              <p>
+                Le ruban LED est électriquement indépendant du piano : avec le <strong>Mode 3 Micro</strong>,
+                le navigateur écoute la partition attendue (<code>AudioWorklet</code> DSP en 40–80 ms,
+                tolérance <code>±35 cents</code>, auto-mute anti-larsen) et guide le jeu sur tout piano droit
+                ou à queue, y compris sur <strong>iPad / iPhone Safari</strong>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="zen-studio">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Ergonomie duale</p>
+            <h2>Une interface pour apprendre sereinement, une autre pour tout régler</h2>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <span class="tag tag-emerald">Par défaut sur la tablette du salon</span>
+              <h3>Mode Zen</h3>
+              <p>
+                Pensé pour jouer immédiatement sans compétence technique : zéro jargon MIDI, gros boutons tactiles
+                (<code>&gt;= 48×48 px</code>) et uniquement les 4 actions essentielles sous les yeux.
+              </p>
+              <ul>
+                <li><strong>Jouer / Pause</strong> et mode <strong>Wait-for-me</strong> (le morceau attend vos doigts).</li>
+                <li>Sélection <strong>Main Droite / Main Gauche / 2 Mains</strong> et curseur de <strong>Tempo</strong>.</li>
+                <li>Réglages matériels et calibration protégés contre les appuis accidentels.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="tag tag-cyan">Pour préparer et calibrer</span>
+              <h3>Mode Studio</h3>
+              <p>
+                Tous les outils de préparation et de diagnostic en 100&nbsp;% client-side (aucun compte requis) :
+              </p>
+              <ul>
+                <li>Import symbolique <code>.mid</code>, <code>.kar</code>, <code>.musicxml</code>, <code>.mxl</code>, <code>.abc</code> et <code>.lucekeys.json</code>.</li>
+                <li>Inspecteur <em>Smart Fit 61/88</em>, boucle A–B, cascade 60 FPS et simulateur LED temps réel.</li>
+                <li>Calibration 2 clics (<code>led_start</code> / <code>led_end</code>), moniteur RTT/courant mA et mise à jour <strong>OTA Wi-Fi</strong>.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="modes">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Architecture évolutive</p>
+            <h2>Quatre modes de connexion, même expérience pédagogique</h2>
+          </div>
+
+          <div class="grid-4">
+            <article class="card">
+              <span class="tag">Mode 0 • Disponible</span>
+              <h3>Simulateur pur</h3>
+              <p>
+                Testez les morceaux, le mode <em>Wait-for-me</em> et le simulateur de ruban 122/176 LEDs
+                directement dans le navigateur, sans aucun matériel branché.
+              </p>
+            </article>
+
+            <article class="card card-accent-cyan">
+              <span class="tag tag-cyan">Mode 1 • Validé sur matériel</span>
+              <h3>WebMIDI Bridge Wi-Fi</h3>
+              <p>
+                Piano relié en USB-C au PC ou à la tablette Android ; la PWA pilote l'ESP32-S3 sur le réseau
+                local via WebSocket binaire à faible latence.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="tag">Mode 2 • Phase 4</span>
+              <h3>ESP32 USB-OTG autonome</h3>
+              <p>
+                Piano branché directement sur le port USB OTG de l'ESP32 : les LEDs s'allument dès la mise sous
+                tension et l'iPad/tablette se connecte sans fil.
+              </p>
+            </article>
+
+            <article class="card card-accent-emerald">
+              <span class="tag tag-emerald">Mode 3 • Phase 3 &amp; 5</span>
+              <h3>Micro Piano Acoustique</h3>
+              <p>
+                Capture audio brute sans câble MIDI : DSP guidé par la partition en Phase 3, puis transcription
+                polyphonique IA temps réel (ONNX / WebGPU) en Phase 5.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="securite-opensource">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow eyebrow-emerald">Sécurité matérielle &amp; Open-Source</p>
+            <h2>Protection électrique 5V native, anti-brick OTA et licences permissives</h2>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>Garde-fous intégrés au firmware ESP32-S3</h3>
+              <ul>
+                <li><strong>Driver RMT + DMA matériel sur <code>GPIO 4</code> :</strong> zéro scintillement pendant le trafic Wi-Fi.</li>
+                <li><strong><code>LedPowerLimiter</code> inviolable :</strong> luminosité par défaut 35&nbsp;% (50&nbsp;% max) et budget courant borné à <code>850 mA</code> (<code>1000 mA</code> max) pour éviter tout <em>brownout</em> sur port USB.</li>
+                <li><strong>Double partition OTA + rollback &lt; 15 s :</strong> si une mise à jour sans fil échoue au démarrage, la carte revient automatiquement sur l'image précédente.</li>
+                <li><strong>Watchdog 3 s :</strong> extinction progressive automatique du ruban si la liaison WebSocket est perdue.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>100&nbsp;% Open-Source, zéro GPL ni extraction illégale</h3>
+              <ul>
+                <li><strong>Licences permissives strictes :</strong> code Web et logique musicale sous licence <strong>MIT</strong>, firmware <code>ESP-IDF v5.4.1</code> sous licence <strong>Apache-2.0</strong>.</li>
+                <li><strong>Respect des plateformes :</strong> aucun ripper Spotify, Deezer ou YouTube ; importation de vos propres fichiers MIDI, MusicXML, ABC et audio locaux.</li>
+                <li><strong>Temps réel toujours local :</strong> même avec un futur espace Cloud optionnel de synchronisation de bibliothèque, le pilotage MIDI/LED reste 100&nbsp;% sur votre Wi-Fi domestique.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="feuille-de-route">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Feuille de route &amp; Communauté</p>
+            <h2>Où en est le projet aujourd'hui</h2>
+          </div>
+
+          <div class="grid-3">
+            <article class="card card-accent-emerald">
+              <span class="tag tag-emerald">En ligne &amp; validé</span>
+              <h3>Phases 1 &amp; 2 + Chantier 2.5</h3>
+              <p>
+                PWA déployée sur <code>app.lucekeys.com</code>, moteur symbolique, Smart Fit 61/88, firmware
+                <code>v0.2.0</code> validé sur Startone MK-300 + <code>ESP32-S3-DevKitC-1 N16R8</code>, vitrine et flasher 1-clic.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="tag tag-cyan">Prochainement — Phase 3</span>
+              <h3>Audio → MIDI &amp; Mode Micro Acoustique</h3>
+              <p>
+                Transcription locale de fichiers audio (<code>.mp3</code>, <code>.wav</code>, <code>.flac</code>),
+                bibliothèque IndexedDB enrichie et détection micro <em>score-informed</em> pour pianos acoustiques et Safari iPadOS.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="tag">Phases 4 &amp; 5</span>
+              <h3>USB-OTG autonome, BLE-MIDI &amp; OMR</h3>
+              <p>
+                Mode autonome direct sur le port OTG de l'ESP32, prise en charge BLE-MIDI / rtpMIDI, import de
+                partitions PDF/PNG et IA polyphonique temps réel pour le mode libre acoustique.
+              </p>
+            </article>
+          </div>
+
+          <div class="callout callout-info" style="margin-block-start: 2rem;">
+            <p>
+              <strong>Envie d'assembler votre ruban ou de soutenir le développement&nbsp;?</strong>
+              Consultez le <a href="/guide">Guide DIY sans soudure</a>, flashez votre carte en 1 clic sur
+              <a href="/flash">/flash</a>, explorez le code sur
+              <a href="https://github.com/Chryzalide/lucekeys" target="_blank" rel="noopener noreferrer">GitHub</a>
+              ou offrez un café sur
+              <a href="https://ko-fi.com/souryan" target="_blank" rel="noopener noreferrer">ko-fi.com/souryan</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <strong>LuceKeys</strong> — Projet Open-Source par Souryan Augé (<code>Chryzalide</code>).<br />
+          <span style="color: var(--text-muted); font-size: 0.9rem;">
+            Code Web sous licence MIT • Firmware ESP32-S3 sous licence Apache-2.0.
+          </span>
+        </div>
+
+        <nav aria-label="Pied de page">
+          <ul class="footer-links">
+            <li><a href="https://app.lucekeys.com">Application PWA</a></li>
+            <li><a href="/guide">Guide DIY &amp; BOM</a></li>
+            <li><a href="/flash">Flasher 1-clic</a></li>
+            <li>
+              <a href="https://github.com/Chryzalide/lucekeys" target="_blank" rel="noopener noreferrer">
+                Code source GitHub
+              </a>
+            </li>
+            <li>
+              <a href="https://ko-fi.com/souryan" target="_blank" rel="noopener noreferrer">
+                Soutenir sur Ko-fi
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

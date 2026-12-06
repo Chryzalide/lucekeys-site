@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0e14" />
+    <title>Flasher l'ESP32-S3 en 1 clic (ESP Web Tools) — LuceKeys</title>
+    <meta
+      name="description"
+      content="Installez le firmware officiel LuceKeys sur ESP32-S3-DevKitC-1 N16R8 directement depuis Chrome ou Edge via WebSerial, sans installer ESP-IDF."
+    />
+    <link rel="canonical" href="https://lucekeys.com/flash" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/scripts/nav.ts"></script>
+    <script type="module" src="/src/scripts/flash.ts"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="#content" class="skip-link visually-hidden">Aller au contenu principal</a>
+      <div class="container header-inner">
+        <a class="site-logo" href="/">
+          <img src="/icon.svg" alt="" width="32" height="32" />
+          <span>LuceKeys</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Principale">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/guide">Guide DIY &amp; BOM</a></li>
+            <li><a href="/flash" aria-current="page">Flasher 1-clic</a></li>
+            <li>
+              <a href="https://github.com/Chryzalide/lucekeys" target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a class="nav-cta" href="https://app.lucekeys.com">Ouvrir la PWA</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <p class="eyebrow">ESP Web Tools • WebSerial même origine (zéro CORS)</p>
+          <h1 id="content" tabindex="-1">Flasher votre ESP32-S3 en 1 clic</h1>
+          <p class="lead">
+            Installez le firmware complet <strong>LuceKeys</strong> (<code>lucekeys_merged.bin</code> avec double
+            partition OTA anti-brick et sécurité courant <code>LedPowerLimiter</code>) directement depuis votre
+            navigateur Chrome ou Edge, sans ligne de commande.
+          </p>
+
+          <div class="flash-panel">
+            <div id="webserial-status" class="flash-status" role="status" aria-live="polite">
+              Vérification de la compatibilité WebSerial et du manifeste firmware…
+            </div>
+
+            <div class="button-row">
+              <esp-web-install-button id="esp-install-btn" manifest="/firmware/manifest.json">
+                <button id="flash-activate-btn" slot="activate" type="button" class="btn btn-primary">
+                  Installer le firmware LuceKeys sur ESP32-S3
+                </button>
+                <span slot="unsupported">
+                  Votre navigateur ne supporte pas WebSerial. Ouvrez cette page avec Chrome ou Edge sur ordinateur.
+                </span>
+                <span slot="not-allowed">
+                  WebSerial nécessite un accès HTTPS sécurisé.
+                </span>
+              </esp-web-install-button>
+
+              <a id="fw-merged-link" class="btn btn-secondary" href="/firmware/lucekeys_merged.bin" download>
+                Télécharger <code>lucekeys_merged.bin</code>
+              </a>
+              <a id="fw-ota-link" class="btn btn-secondary" href="/firmware/lucekeys.bin" download>
+                Télécharger <code>lucekeys.bin</code> (OTA)
+              </a>
+            </div>
+
+            <div class="flash-meta-grid">
+              <div class="meta-pill">
+                <span>Version publiée</span>
+                <strong id="fw-version">Chargement…</strong>
+              </div>
+              <div class="meta-pill">
+                <span>Puce cible</span>
+                <strong id="fw-chip">ESP32-S3</strong>
+              </div>
+              <div class="meta-pill">
+                <span>Offset de flash</span>
+                <strong id="fw-offset">0x0</strong>
+              </div>
+              <div class="meta-pill">
+                <span>Empreinte SHA-256</span>
+                <strong id="fw-sha">Vérification…</strong>
+              </div>
+            </div>
+
+            <p style="margin-block-end: 0; font-size: 0.9rem; color: var(--text-muted);">
+              Les fichiers <code>manifest.json</code> et <code>lucekeys_merged.bin</code> sont servis localement depuis
+              <code>https://lucekeys.com/firmware/</code> pour éviter tout blocage CORS.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2>Procédure en 4 étapes</h2>
+          <div class="grid-2">
+            <article class="card">
+              <span class="tag tag-cyan">Étape 1</span>
+              <h3>Brancher le port USB-C gauche (<code>UART</code>)</h3>
+              <p>
+                Sur l'<code>ESP32-S3-DevKitC-1 N16R8</code>, utilisez impérativement le port USB-C marqué
+                <strong><code>UART</code></strong> (pont série SiLabs <code>CP2102</code>) avec un
+                <strong>câble data</strong> (pas un câble de charge seule). Ne branchez pas sur le port
+                <code>USB</code> (OTG) pour le premier flash.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="tag tag-cyan">Étape 2</span>
+              <h3>Cliquer sur Installer &amp; choisir le port série</h3>
+              <p>
+                Cliquez sur le bouton ci-dessus et sélectionnez le périphérique <code>CP2102 USB to UART Bridge</code>
+                (ex. <code>/dev/ttyUSB0</code> sous Linux ou <code>COMx</code> sous Windows). Si le téléversement
+                ne démarre pas, maintenez le bouton <code>BOOT</code>, appuyez sur <code>RESET</code>, puis relâchez
+                <code>BOOT</code>.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="tag tag-emerald">Étape 3</span>
+              <h3>Configurer le Wi-Fi sur le portail captif</h3>
+              <p>
+                Après redémarrage, connectez votre téléphone ou PC au réseau Wi-Fi <code>LuceKeys-Setup-XXXX</code>
+                pour enregistrer votre Wi-Fi domestique et choisir le profil du piano
+                (<code>piano-startone.local</code> ou <code>piano-yamaha.local</code>).
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="tag tag-emerald">Étape 4</span>
+              <h3>Calibrer dans la PWA &amp; mises à jour OTA sans fil</h3>
+              <p>
+                Ouvrez <a href="https://app.lucekeys.com">app.lucekeys.com</a> →
+                <strong>Réglages → ESP32 &amp; OTA</strong> pour réaliser la calibration 2 clics. Toutes les mises à
+                jour ultérieures se feront en Wi-Fi avec <code>lucekeys.bin</code>, protégées par rollback automatique.
+              </p>
+            </article>
+          </div>
+
+          <div class="callout callout-info" style="margin-block-start: 1.5rem;">
+            <p>
+              <strong>Astuce Linux / Windows si aucun port n'apparaît :</strong>
+              sous Ubuntu/Debian, ajoutez votre utilisateur au groupe <code>dialout</code>
+              (<code>sudo usermod -aG dialout $USER</code> puis reconnexion session). Sous Windows/macOS, vérifiez
+              la présence du pilote officiel <em>Silicon Labs CP210x VCP</em>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <strong>LuceKeys</strong> — Flasher ESP Web Tools (<code>Apache-2.0</code>).<br />
+          <span style="color: var(--text-muted); font-size: 0.9rem;">
+            Artefacts issus de <code>Chryzalide/lucekeys</code> • Rollback OTA &lt; 15 s.
+          </span>
+        </div>
+
+        <nav aria-label="Pied de page">
+          <ul class="footer-links">
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/guide">Guide DIY &amp; BOM</a></li>
+            <li><a href="https://app.lucekeys.com">Application PWA</a></li>
+            <li>
+              <a href="https://github.com/Chryzalide/lucekeys" target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "lucekeys-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "LuceKeys showcase website, solderless DIY BOM guide, and one-click ESP Web Tools flasher (lucekeys.com)",
+  "homepage": "https://lucekeys.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Chryzalide/lucekeys-site.git"
+  },
+  "license": "MIT",
+  "packageManager": "pnpm@11.17.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "fetch-firmware": "bash scripts/fetch-firmware.sh"
+  },
+  "dependencies": {
+    "@oddbird/popover-polyfill": "^0.4.2",
+    "esp-web-tools": "^10.1.1"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8"
+  }
+}

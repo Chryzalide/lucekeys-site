@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-verify:
+    name: TypeScript, Build & License Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check permissive licenses (no GPL/LGPL/AGPL)
+        run: |
+          LICENSES="$(pnpm licenses list --json || true)"
+          export LICENSES
+          node -e '
+            const raw = process.env.LICENSES || "";
+            if (!raw.trim()) process.exit(0);
+            const data = JSON.parse(raw);
+            for (const lic of Object.keys(data)) {
+              if (/\b(A?GPL|LGPL)\b/i.test(lic)) {
+                console.error("Licence interdite détectée :", lic, data[lic]);
+                process.exit(1);
+              }
+            }
+            console.log("Audit licences OK :", Object.keys(data).join(", "));
+          '
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Build static site
+        run: pnpm build
+
+      - name: Verify generated pages and zero external CDN runtime links
+        run: |
+          test -s dist/index.html
+          test -s dist/guide/index.html
+          test -s dist/flash/index.html
+          test -s dist/icon.svg
+          if grep -rnE "unpkg\.com|cdn\.jsdelivr\.net" dist/; then
+            echo "Erreur : dépendance CDN externe détectée dans dist/" >&2
+            exit 1
+          fi

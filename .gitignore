@@ -1,0 +1,25 @@
+# Dependencies & build
+node_modules/
+.pnpm-store/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Firmware artifacts downloaded during CI/Docker build (kept out of Git)
+public/firmware/*.bin
+public/firmware/manifest.json
+public/firmware/SHA256SUMS.txt
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.log

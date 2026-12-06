@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0e14" />
+    <title>Guide DIY &amp; BOM sans soudure — LuceKeys</title>
+    <meta
+      name="description"
+      content="Liste complète du matériel (BOM), schéma de câblage sans soudure ESP32-S3 + WS2812B, sécurité 5V, pose sur piano verni/acoustique et dépannage."
+    />
+    <link rel="canonical" href="https://lucekeys.com/guide" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/scripts/nav.ts"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="#content" class="skip-link visually-hidden">Aller au contenu principal</a>
+      <div class="container header-inner">
+        <a class="site-logo" href="/">
+          <img src="/icon.svg" alt="" width="32" height="32" />
+          <span>LuceKeys</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Principale">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/guide" aria-current="page">Guide DIY &amp; BOM</a></li>
+            <li><a href="/flash">Flasher 1-clic</a></li>
+            <li>
+              <a href="https://github.com/Chryzalide/lucekeys" target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a class="nav-cta" href="https://app.lucekeys.com">Ouvrir la PWA</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <p class="eyebrow">Assemblage en 10 minutes • Zéro soudure</p>
+          <h1 id="content" tabindex="-1">Guide DIY, BOM exacte &amp; Câblage sans soudure</h1>
+          <p class="lead">
+            Tout le nécessaire pour monter un contrôleur <strong>ESP32-S3-DevKitC-1 N16R8</strong> et un ruban
+            <code>WS2812B 144 LEDs/m</code> sur clavier 61 touches, piano 88 touches (USB ou MIDI DIN 5 broches)
+            ou piano acoustique.
+          </p>
+          <div class="button-row">
+            <a class="btn btn-primary" href="/flash">Étape suivante : Flasher le firmware</a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/Chryzalide/lucekeys/blob/main/docs/HARDWARE.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Voir HARDWARE.md sur GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="bom">
+        <div class="container">
+          <h2>1. Liste du matériel (BOM)</h2>
+          <p>
+            Choisissez les composants communs puis la variante adaptée à la largeur et à la connectique de votre piano.
+          </p>
+
+          <div tabindex="0" role="region" aria-labelledby="bom-caption" class="table-wrapper">
+            <table class="data-table" style="--col-2: 'Spécifications exactes'; --col-3: 'Quantité'; --col-4: 'Rôle et notes';">
+              <caption id="bom-caption">Inventaire matériel LuceKeys (sans soudure)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Composant</th>
+                  <th scope="col">Spécifications exactes</th>
+                  <th scope="col">Quantité</th>
+                  <th scope="col">Rôle et notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">ESP32-S3-DevKitC-1 N16R8</th>
+                  <td>Révision <code>V1.0</code> 44 broches avec picots pré-soudés, 16 Mo Flash, 8 Mo Octal PSRAM (<code>OPI</code>), pont <code>CP2102</code>, LED <code>RGB@IO48</code>, 2 ports USB-C (<code>UART</code> + <code>USB</code>)</td>
+                  <td>1 par piano</td>
+                  <td>Cerveau Wi-Fi / BLE / USB Host pilotant le ruban LED via RMT+DMA.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Fils DuPont Mâle-Femelle (20 cm)</th>
+                  <td>Pas standard 2,54 mm (longueur &le; 20–30 cm)</td>
+                  <td>3 fils (1 lot)</td>
+                  <td>Liaison sans soudure entre les picots de l'ESP32-S3 et le connecteur <code>JST-SM</code> du ruban.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Alimentation 5V USB-A + câble USB-A → USB-C</th>
+                  <td>Chargeur secteur <strong>USB-A classique 5V (2A à 3A)</strong> — pas d'USB-C PD</td>
+                  <td>1 par piano</td>
+                  <td>Branchement sur le port USB-C gauche marqué <code>UART</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ruban LED Kit 61 touches (ex. Startone MK-300)</th>
+                  <td><code>WS2812B</code> 5V, <strong>144 LEDs/m</strong>, IP30 non-étanche, PCB blanc, longueur <strong>1 mètre</strong> (~84–85 cm utiles, ~122 LEDs)</td>
+                  <td>1 ruban</td>
+                  <td>Connecteur <code>JST-SM</code> 3 broches en entrée <code>DIN</code>. Câble MIDI <code>USB-B → USB-C</code> (1,5 m) pour le Startone.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ruban LED Kit 88 touches (ex. Yamaha Arius)</th>
+                  <td><code>WS2812B</code> 5V, <strong>144 LEDs/m</strong>, IP30 non-étanche, PCB blanc, longueur <strong>2 mètres</strong> (~122 cm utiles, ~176 LEDs)</td>
+                  <td>1 ruban</td>
+                  <td>Si votre piano n'a que des prises rondes DIN 5 broches (ex. Yamaha Arius YDP-131/213), ajoutez une interface <code>DOREMiDi MTU-11</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Pose sur piano acoustique / meuble verni</th>
+                  <td>Ruban de masquage peintre surfaces délicates (ex. Tesa), bande feutrine/silicone ou fine réglette PVC amovible</td>
+                  <td>1 rouleau / réglette</td>
+                  <td>Protège le placage/vernis et n'entrave pas le couvercle coulissant (aucun câble MIDI requis pour le futur Mode 3 Micro).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-warning">
+            <p>
+              <strong>Alimentation USB-A classique obligatoire (évitez l'USB-C Power Delivery) :</strong>
+              de nombreuses cartes <code>ESP32-S3-DevKitC-1</code> omettent les deux résistances <code>CC1/CC2</code>
+              de <code>5,1 kΩ</code> sur l'USB-C. Un chargeur rapide USB-C PD reste alors à <code>0 V</code> et la carte
+              ne s'allume pas. Utilisez toujours un chargeur <strong>USB-A 5V (2A–3A)</strong> avec un câble
+              <strong>USB-A vers USB-C</strong> sur le port <code>UART</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="cablage">
+        <div class="container">
+          <h2>2. Câblage pas-à-pas sans soudure (3 fils)</h2>
+          <p>
+            Sur l'<code>ESP32-S3-DevKitC-V1.0</code>, lorsque vous regardez les picots jaunes côté verso (ports USB-C en bas),
+            les trois broches utiles sont toutes alignées sur la <strong>rangée côté port <code>UART</code></strong>.
+            Lisez toujours la sérigraphie blanche imprimée sur le PCB avant d'enficher un fil DuPont.
+          </p>
+
+          <figure class="diagram-figure">
+            <svg
+              role="img"
+              aria-labelledby="wiring-svg-title"
+              viewBox="0 0 860 270"
+              width="860"
+              height="270"
+            >
+              <title id="wiring-svg-title">
+                Schéma de câblage sans soudure : broche 5V vers fil rouge +5V, broche 4 (GPIO 4) vers fil vert DATA DIN, broche G vers fil blanc GND via fils DuPont vers connecteur JST-SM avec flèches DI vers DO.
+              </title>
+              <rect x="0" y="0" width="860" height="270" rx="12" fill="#080b10" />
+
+              <!-- Carte ESP32-S3 -->
+              <rect x="28" y="28" width="240" height="214" rx="10" fill="#111726" stroke="#334155" stroke-width="2" />
+              <text x="148" y="56" fill="#f1f5f9" font-size="14" font-weight="700" text-anchor="middle">ESP32-S3-DevKitC-V1.0</text>
+              <text x="148" y="76" fill="#94a3b8" font-size="12" text-anchor="middle">Rangée côté port UART</text>
+
+              <rect x="166" y="96" width="88" height="32" rx="6" fill="#3f1d28" stroke="#fb7185" />
+              <text x="210" y="117" fill="#fecdd3" font-size="13" font-weight="700" text-anchor="middle">Pin 5V (21e)</text>
+
+              <rect x="166" y="142" width="88" height="32" rx="6" fill="#10332b" stroke="#34d399" />
+              <text x="210" y="163" fill="#a7f3d0" font-size="13" font-weight="700" text-anchor="middle">Pin 4 (GPIO 4)</text>
+
+              <rect x="166" y="188" width="88" height="32" rx="6" fill="#1e293b" stroke="#94a3b8" />
+              <text x="210" y="209" fill="#e2e8f0" font-size="13" font-weight="700" text-anchor="middle">Pin G (GND)</text>
+
+              <!-- Fils DuPont -->
+              <line x1="254" y1="112" x2="544" y2="112" stroke="#fb7185" stroke-width="5" stroke-linecap="round" />
+              <line x1="254" y1="158" x2="544" y2="158" stroke="#34d399" stroke-width="5" stroke-linecap="round" />
+              <line x1="254" y1="204" x2="544" y2="204" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round" />
+
+              <rect x="330" y="42" width="142" height="34" rx="6" fill="#182032" stroke="#475569" />
+              <text x="401" y="64" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">DuPont M-F (20 cm)</text>
+
+              <text x="401" y="104" fill="#fecdd3" font-size="12" text-anchor="middle">+5V (Rouge)</text>
+              <text x="401" y="150" fill="#a7f3d0" font-size="12" text-anchor="middle">DATA / DIN (Vert)</text>
+              <text x="401" y="196" fill="#e2e8f0" font-size="12" text-anchor="middle">GND (Blanc)</text>
+
+              <!-- Ruban WS2812B -->
+              <rect x="544" y="54" width="288" height="172" rx="10" fill="#111726" stroke="#22d3ee" stroke-width="2" />
+              <text x="688" y="82" fill="#f1f5f9" font-size="14" font-weight="700" text-anchor="middle">Ruban WS2812B (Entrée JST-SM)</text>
+
+              <text x="568" y="117" fill="#fecdd3" font-size="13" font-weight="700">+5V</text>
+              <text x="568" y="163" fill="#a7f3d0" font-size="13" font-weight="700">DIN (DI)</text>
+              <text x="568" y="209" fill="#e2e8f0" font-size="13" font-weight="700">GND</text>
+
+              <!-- Flèches DI -> DO et LEDs -->
+              <circle cx="670" cy="158" r="10" fill="#22d3ee" />
+              <circle cx="718" cy="158" r="10" fill="#34d399" />
+              <circle cx="766" cy="158" r="10" fill="#fbbf24" />
+              <text x="718" y="196" fill="#67e8f9" font-size="12" font-weight="700" text-anchor="middle">Flèches PCB : DI ───► DO</text>
+            </svg>
+            <figcaption>
+              Figure 1 : Liaison sans soudure entre les 3 picots côté <code>UART</code> de l'ESP32-S3 et le connecteur
+              d'entrée <code>DIN</code> du ruban <code>WS2812B</code>.
+            </figcaption>
+          </figure>
+
+          <div class="callout callout-danger">
+            <p>
+              <strong>Piège critique n°1 — Sens <code>DI → DO</code> et fils d'injection nus :</strong>
+              le signal du ruban est unidirectionnel. Les petites flèches <code>───►</code> imprimées sur le PCB blanc
+              doivent <strong>partir du connecteur vers les LEDs</strong>. Si votre prise d'entrée <code>JST-SM</code>
+              possède deux fils supplémentaires libres (rouge et blanc) destinés à une injection externe, isolez-les
+              <strong>séparément</strong> avec du ruban d'électricien pour éviter tout court-circuit. Enfin, fiez-vous
+              au texte sérigraphié sur le PCB (<code>+5V</code>, <code>DI</code>, <code>GND</code>), pas uniquement à
+              la couleur des fils.
+            </p>
+          </div>
+
+          <h3>Broches autorisées et broches strictement interdites (<code>ESP32-S3-N16R8</code>)</h3>
+          <div tabindex="0" role="region" aria-labelledby="gpio-caption" class="table-wrapper">
+            <table class="data-table" style="--col-2: 'Affectation'; --col-3: 'Statut'; --col-4: 'Raison technique';">
+              <caption id="gpio-caption">Cartographie de sécurité des broches GPIO (Règle H1)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Broche PCB</th>
+                  <th scope="col">Affectation</th>
+                  <th scope="col">Statut</th>
+                  <th scope="col">Raison technique</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>5V</code> (21e côté UART)</th>
+                  <td><code>+5V</code> du ruban</td>
+                  <td><strong>UTILISER</strong></td>
+                  <td>Alimente le ruban sous contrôle strict du limiteur logiciel (&le; 850–1000 mA).</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>G</code> (22e côté UART)</th>
+                  <td><code>GND</code> (Masse)</td>
+                  <td><strong>UTILISER</strong></td>
+                  <td>Masse commune indispensable entre l'ESP32-S3 et le ruban WS2812B.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>4</code> (<code>GPIO 4</code>)</th>
+                  <td><code>DATA</code> (<code>DIN</code>) du ruban</td>
+                  <td><strong>RECOMMANDÉ</strong></td>
+                  <td>Broche libre compatible RMT+DMA haute vitesse sans conflit (alternatives : <code>5</code> ou <code>18</code>).</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>48</code> (<code>RGB@IO48</code>)</th>
+                  <td>LED RGB embarquée</td>
+                  <td>Interne seul</td>
+                  <td>Réservée au statut Wi-Fi / OTA sur la carte V1.0 ; ne jamais y brancher le ruban.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>35, 36, 37</code></th>
+                  <td>Bus Octal PSRAM (<code>OPI</code>)</td>
+                  <td><strong>INTERDIT</strong></td>
+                  <td>Crash CPU immédiat (<em>Guru Meditation</em>) et blocage du démarrage sur N16R8.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>26 – 32</code></th>
+                  <td>Bus Flash SPI interne</td>
+                  <td><strong>INTERDIT</strong></td>
+                  <td>Panique noyau et corruption d'accès Flash.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>19, 20</code></th>
+                  <td>USB OTG natif (<code>D-/D+</code>)</td>
+                  <td><strong>INTERDIT</strong></td>
+                  <td>Réservé au port USB-C de droite <code>USB</code> (Mode 2 USB-MIDI Host).</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>TX (43), RX (44)</code></th>
+                  <td><code>UART0</code> (<code>CP2102</code>)</td>
+                  <td><strong>INTERDIT</strong></td>
+                  <td>Réservé au port USB-C de gauche <code>UART</code> (flashage et console série).</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>0, 3, 45, 46</code></th>
+                  <td><em>Strapping pins</em></td>
+                  <td><strong>INTERDIT</strong></td>
+                  <td>Perturbe la séquence de démarrage ou la tension Flash <code>VDD_SPI</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="installation-piano">
+        <div class="container">
+          <h2>3. Pose sur le piano, protection du vernis &amp; branchement MIDI</h2>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>Montage à blanc &amp; découpe optionnelle</h3>
+              <ul>
+                <li><strong>Faites d'abord un montage à blanc :</strong> fixez le ruban déroulé avec de petits morceaux de ruban de masquage peintre. Les LEDs en trop au bout peuvent être ignorées par logiciel pendant la calibration.</li>
+                <li><strong>Si vous découpez :</strong> coupez uniquement au milieu des <strong>3 pastilles de cuivre ovales</strong> marquées d'un symbole ciseaux, puis isolez le bout coupé.</li>
+                <li><strong>Startone MK-300 (61 touches) :</strong> ~84–85 cm de <code>C2</code> à <code>C7</code> (~122 LEDs), câble <code>USB-B → USB-C</code> vers PC/tablette.</li>
+                <li><strong>Yamaha Arius (88 touches) :</strong> ~122 cm de <code>A0</code> à <code>C8</code> (~176 LEDs).</li>
+              </ul>
+            </article>
+
+            <article class="card card-accent-amber">
+              <h3>Branchement croisé <code>DOREMiDi MTU-11</code> (MIDI DIN)</h3>
+              <p>
+                Sur les prises DIN 5 broches (ex. Yamaha Arius), une sortie envoie vers une entrée.
+                <strong>L'erreur la plus fréquente est de brancher <code>IN</code> dans <code>IN</code> :</strong>
+              </p>
+              <ul>
+                <li>Prise <code>MIDI OUT</code> du piano → fiche marquée <strong><code>IN</code></strong> du <code>DOREMiDi</code> (capture vos notes).</li>
+                <li>Prise <code>MIDI IN</code> du piano ← fiche marquée <strong><code>OUT</code></strong> du <code>DOREMiDi</code> (renvoi sonore optionnel).</li>
+                <li>Vérification : le voyant <code>IN</code> du boîtier doit clignoter dès que vous appuyez sur une touche.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="callout callout-warning">
+            <p>
+              <strong>Protection des pianos acoustiques et meubles vernis :</strong>
+              l'adhésif 3M au dos des rubans LED est très agressif et peut arracher le vernis ou le placage bois au retrait.
+              Posez <strong>impérativement</strong> une fixation amovible non abrasive — bande de ruban de masquage peintre
+              pour surfaces délicates (ex. Tesa), bande feutrine/silicone ou fine réglette PVC posée derrière les touches —
+              sans gêner la fermeture du couvercle (cylindre) du clavier.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="securite-calibration">
+        <div class="container">
+          <h2>4. Bilan électrique 5V &amp; Calibration géométrique en 2 clics</h2>
+
+          <div class="grid-2">
+            <article class="card">
+              <h3>Sécurité 5V &amp; <code>LedPowerLimiter</code></h3>
+              <p>
+                Allumer 176 LEDs en blanc pur à 100&nbsp;% consommerait <strong>~8,8 A</strong>, détruisant la piste 5V
+                ou provoquant des redémarrages en boucle. Le firmware LuceKeys protège la carte automatiquement :
+              </p>
+              <ul>
+                <li>Luminosité démarrant à <strong>35&nbsp;%</strong> (plafond matériel USB dur à <strong>50&nbsp;%</strong>).</li>
+                <li>Budget courant actif borné à <strong>850 mA</strong> par défaut (<strong>1000 mA</strong> max absolu) avant chaque rafraîchissement RMT+DMA.</li>
+                <li>Consommation totale typique ESP32 + 176 puces + LEDs actives : <strong>~1,25 A à 1,45 A</strong> sur chargeur 5V 2A–3A.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Pourquoi la calibration 2 clics est indispensable</h3>
+              <p>
+                Un ruban 144 LEDs/m a un pas fixe de <code>6,944 mm</code>, soit <strong>23,69 LEDs par octave</strong>
+                (et non exactement 24). Sans calibration proportionnelle, le décalage atteindrait ~1,7 cm au bout des
+                88 touches.
+              </p>
+              <p>
+                Dans la PWA (<strong>Mode Studio → Calibration</strong>), il suffit de placer la LED repère sur le centre
+                de la 1re touche (<code>led_start</code>) puis sur la dernière touche (<code>led_end</code>) :
+                l'ESP32 calcule ensuite la position exacte de chaque touche blanche et noire.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="depannage">
+        <div class="container">
+          <h2>5. Dépannage rapide &amp; Mode 2 USB-OTG</h2>
+          <div class="accordion">
+            <details>
+              <summary>La carte ESP32-S3 ne s'allume pas du tout</summary>
+              <div class="accordion-body">
+                <p>
+                  Vous utilisez probablement un chargeur USB-C Power Delivery (PD) rapide sur une carte dépourvue de
+                  résistances <code>CC1/CC2</code>. Remplacez-le par un <strong>chargeur USB-A 5V classique (2A–3A)</strong>
+                  relié via un câble <strong>USB-A vers USB-C</strong> sur le port gauche <code>UART</code>.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>Le ruban LED reste complètement noir</summary>
+              <div class="accordion-body">
+                <p>
+                  Vérifiez d'abord le sens des flèches <code>───►</code> sur le PCB du ruban (le connecteur doit être côté
+                  <code>DIN</code>, jamais <code>DOUT</code>), puis contrôlez que les fils DuPont sont bien enfichés
+                  sur <code>4</code> (<code>GPIO 4</code>), <code>5V</code> et <code>G</code>.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>Les LEDs scintillent ou affichent des couleurs aléatoires</summary>
+              <div class="accordion-body">
+                <p>
+                  Enfoncez fermement le fil de masse <code>GND</code> (<code>G</code>), vérifiez que vos fils DuPont ne
+                  dépassent pas 20–30 cm (signal 3,3 V vers 5 V) et assurez-vous d'utiliser le firmware officiel RMT+DMA.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>L'ESP32 redémarre quand beaucoup de LEDs s'allument</summary>
+              <div class="accordion-body">
+                <p>
+                  C'est une chute de tension (<em>brownout</em>). Utilisez un câble USB-A court de bonne section et un
+                  chargeur 5V &ge; 2A, tout en conservant les plafonds par défaut (35&nbsp;% luminosité, 850 mA).
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>Aucune note reçue depuis le Yamaha Arius (DOREMiDi MTU-11)</summary>
+              <div class="accordion-body">
+                <p>
+                  Inversez les deux fiches DIN 5 broches : la fiche marquée <code>IN</code> du câble doit entrer dans
+                  <code>MIDI OUT</code> du Yamaha, et le voyant <code>IN</code> doit clignoter à chaque note jouée.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>Le DOREMiDi reste éteint sur le port USB (OTG) de l'ESP32</summary>
+              <div class="accordion-body">
+                <p>
+                  Sur les révisions <code>ESP32-S3-DevKitC-V1.0</code>, une diode empêche le 5V du port <code>UART</code>
+                  de ressortir sur le port <code>USB</code> (OTG). En Mode 1 (WebMIDI), branchez le câble MIDI sur votre
+                  PC ou tablette. Pour le futur Mode 2 autonome sans aucune soudure, utilisez un
+                  <strong>câble répartiteur USB-C OTG en Y avec injection 5V</strong> (sans brancher de second chargeur
+                  simultanément sur <code>UART</code>).
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>piano-startone.local ou piano-yamaha.local est introuvable sur Android</summary>
+              <div class="accordion-body">
+                <p>
+                  Certains routeurs domestiques relaient mal mDNS (<code>.local</code>). Saisissez directement l'adresse
+                  IP locale du boîtier dans <strong>Réglages → ESP32 &amp; OTA</strong> de la PWA et autorisez la
+                  permission Android <em>Appareils à proximité / Réseau local</em> dans Chrome.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <strong>LuceKeys</strong> — Guide matériel sans soudure (<code>HARDWARE.md</code>).<br />
+          <span style="color: var(--text-muted); font-size: 0.9rem;">
+            Code Web MIT • Firmware ESP32-S3 Apache-2.0.
+          </span>
+        </div>
+
+        <nav aria-label="Pied de page">
+          <ul class="footer-links">
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/flash">Flasher 1-clic</a></li>
+            <li><a href="https://app.lucekeys.com">Application PWA</a></li>
+            <li>
+              <a href="https://ko-fi.com/souryan" target="_blank" rel="noopener noreferrer">
+                Soutenir sur Ko-fi
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
