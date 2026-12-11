@@ -1,6 +1,6 @@
 # Guide GitHub & CI/CD — Gérer les 3 dépôts (`lucekeys`, `lucekeys-site`, `lucekeys-cloud`)
 
-Ce guide répond exactement à la situation actuelle : **`Chryzalide/lucekeys` est encore privé**, et **`Chryzalide/lucekeys-site` / `Chryzalide/lucekeys-cloud` ne sont pas encore créés sur GitHub**.
+> **Statut actuel (`2026-12-11`) :** `Chryzalide/lucekeys` et `Chryzalide/lucekeys-site` sont désormais **Publics** sur GitHub, avec les workflows GHCR actifs (`ghcr.io/chryzalide/lucekeys-web` et `ghcr.io/chryzalide/lucekeys-site`) et les releases firmware **`v0.2.0`** et **`v0.3.0`** publiées. Les instructions ci-dessous sont conservées comme référence opérationnelle (notamment pour les tokens PAT optionnels et le futur dépôt privé `Chryzalide/lucekeys-cloud`).
 
 ---
 

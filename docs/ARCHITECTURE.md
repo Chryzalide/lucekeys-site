@@ -10,7 +10,7 @@ Le site est compilé en trois pages HTML statiques pures + assets CSS/JS hashés
 ## 2. Flux des artefacts firmware (zéro CORS, zéro binaire en Git)
 
 ```text
-Chryzalide/lucekeys (Release v0.2.0 : lucekeys_merged.bin, manifest.json, lucekeys.bin, SHA256SUMS.txt)
+Chryzalide/lucekeys (Release v0.3.0 : lucekeys_merged.bin, manifest.json, lucekeys.bin, SHA256SUMS.txt)
         │
         ▼ (GitHub Actions publish.yml -> scripts/fetch-firmware.sh)
 lucekeys-site/public/firmware/

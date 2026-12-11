@@ -43,6 +43,9 @@ jobs:
             console.log("Audit licences OK :", Object.keys(data).join(", "));
           '
 
+      - name: Check shell scripts syntax
+        run: bash -n scripts/fetch-firmware.sh scripts/verify-vps.sh deploy/vps/deploy.sh
+
       - name: Typecheck
         run: pnpm typecheck
 
@@ -55,6 +58,8 @@ jobs:
           test -s dist/guide/index.html
           test -s dist/flash/index.html
           test -s dist/icon.svg
+          test -s dist/robots.txt
+          test -s dist/sitemap.xml
           if grep -rnE "unpkg\.com|cdn\.jsdelivr\.net" dist/; then
             echo "Erreur : dépendance CDN externe détectée dans dist/" >&2
             exit 1

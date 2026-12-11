@@ -8,7 +8,7 @@
     <title>LuceKeys — Apprentissage guidé du piano par ruban LED (61, 88 touches &amp; acoustique)</title>
     <meta
       name="description"
-      content="LuceKeys : système open-source sans soudure pour guider votre piano (61 touches, 88 touches et bientôt piano acoustique par micro) avec ESP32-S3, WS2812B et PWA locale."
+      content="LuceKeys : système open-source sans soudure pour guider votre piano (61 touches, 88 touches et piano acoustique par micro en Mode 3 V1) avec ESP32-S3, WS2812B et PWA locale."
     />
     <link rel="canonical" href="https://lucekeys.com/" />
     <meta property="og:type" content="website" />
@@ -72,8 +72,9 @@
             <p class="lead">
               <strong>LuceKeys</strong> associe une application Web PWA 100&nbsp;% locale (<code>app.lucekeys.com</code>)
               à un ruban LED <code>WS2812B</code> piloté par <code>ESP32-S3</code>. Posez le ruban en 10 minutes
-              sans fer à souder sur clavier <strong>61 touches</strong>, <strong>88 touches</strong> — et bientôt sur
-              <strong>piano acoustique via micro</strong>.
+              sans fer à souder sur clavier <strong>61 touches</strong>, <strong>88 touches</strong> — et sur
+              <strong>piano acoustique via micro</strong> (Mode 3 V1 déjà disponible dans la PWA <code>v0.3.0</code>
+              et compatible Safari iPadOS).
             </p>
             <div class="button-row">
               <a class="btn btn-primary" href="https://app.lucekeys.com">Lancer la PWA</a>
@@ -174,13 +175,14 @@
             </article>
 
             <article class="card card-accent-emerald">
-              <span class="tag tag-emerald">Phase 3 / 5 • Sans câble MIDI</span>
+              <span class="tag tag-emerald">Mode 3 V1 Disponible • Sans câble MIDI</span>
               <h3>Pianos acoustiques (via Micro) &amp; Safari iPadOS</h3>
               <p>
-                Le ruban LED est électriquement indépendant du piano : avec le <strong>Mode 3 Micro</strong>,
-                le navigateur écoute la partition attendue (<code>AudioWorklet</code> DSP en 40–80 ms,
-                tolérance <code>±35 cents</code>, auto-mute anti-larsen) et guide le jeu sur tout piano droit
-                ou à queue, y compris sur <strong>iPad / iPhone Safari</strong>.
+                Le ruban LED est électriquement indépendant du piano : avec le <strong>Mode 3 Micro V1</strong>
+                (déjà disponible dans <code>v0.3.0</code> ; Niveau 2 IA temps réel en Phase 5), le navigateur écoute
+                la partition attendue (<code>AudioWorklet</code> DSP en 40–80 ms, tolérance <code>±35 cents</code>,
+                auto-mute anti-larsen) et guide le jeu sur tout piano droit ou à queue, y compris sur
+                <strong>iPad / iPhone Safari</strong>.
               </p>
             </article>
           </div>
@@ -261,11 +263,12 @@
             </article>
 
             <article class="card card-accent-emerald">
-              <span class="tag tag-emerald">Mode 3 • Phase 3 &amp; 5</span>
+              <span class="tag tag-emerald">Mode 3 • V1 disponible (v0.3.0)</span>
               <h3>Micro Piano Acoustique</h3>
               <p>
-                Capture audio brute sans câble MIDI : DSP guidé par la partition en Phase 3, puis transcription
-                polyphonique IA temps réel (ONNX / WebGPU) en Phase 5.
+                Capture audio brute sans câble MIDI : DSP guidé par la partition déjà disponible sur
+                <code>app.lucekeys.com</code> (<code>AudioWorklet</code>), puis transcription polyphonique IA temps
+                réel (ONNX / WebGPU) en Phase 5.
               </p>
             </article>
           </div>
@@ -312,19 +315,20 @@
           <div class="grid-3">
             <article class="card card-accent-emerald">
               <span class="tag tag-emerald">En ligne &amp; validé</span>
-              <h3>Phases 1 &amp; 2 + Chantier 2.5</h3>
+              <h3>Phases 1, 2, 2.5 &amp; Mode Micro V1</h3>
               <p>
-                PWA déployée sur <code>app.lucekeys.com</code>, moteur symbolique, Smart Fit 61/88, firmware
-                <code>v0.2.0</code> validé sur Startone MK-300 + <code>ESP32-S3-DevKitC-1 N16R8</code>, vitrine et flasher 1-clic.
+                PWA déployée sur <code>app.lucekeys.com</code> (incluant Mode 3 Micro V1 par <code>AudioWorklet</code>
+                DSP), moteur symbolique, Smart Fit 61/88, firmware <code>v0.3.0</code> validé sur Startone MK-300 +
+                <code>ESP32-S3-DevKitC-1 N16R8</code>, vitrine <code>lucekeys.com</code> et flasher 1-clic.
               </p>
             </article>
 
             <article class="card">
-              <span class="tag tag-cyan">Prochainement — Phase 3</span>
-              <h3>Audio → MIDI &amp; Mode Micro Acoustique</h3>
+              <span class="tag tag-cyan">Suite Phase 3 — Audio IA → MIDI &amp; Bibliothèque</span>
+              <h3>Audio → MIDI &amp; Bibliothèque enrichie</h3>
               <p>
-                Transcription locale de fichiers audio (<code>.mp3</code>, <code>.wav</code>, <code>.flac</code>),
-                bibliothèque IndexedDB enrichie et détection micro <em>score-informed</em> pour pianos acoustiques et Safari iPadOS.
+                Transcription locale de fichiers audio (<code>.mp3</code>, <code>.wav</code>, <code>.flac</code>) et
+                bibliothèque IndexedDB enrichie avec suivi de progression, favoris et éditeur léger post-transcription.
               </p>
             </article>
 

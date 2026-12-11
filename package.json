@@ -1,6 +1,6 @@
 {
   "name": "lucekeys-site",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "LuceKeys showcase website, solderless DIY BOM guide, and one-click ESP Web Tools flasher (lucekeys.com)",
@@ -19,7 +19,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "fetch-firmware": "bash scripts/fetch-firmware.sh"
+    "fetch-firmware": "bash scripts/fetch-firmware.sh",
+    "verify:vps": "bash scripts/verify-vps.sh"
   },
   "dependencies": {
     "@oddbird/popover-polyfill": "^0.4.2",

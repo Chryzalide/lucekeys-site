@@ -50,6 +50,11 @@ docker compose up -d
 docker inspect lucekeys-site --format '{{.State.Health.Status}}'
 ```
 
+Un script helper idempotent `deploy/vps/deploy.sh` est également fourni pour les mises à jour de routine :
+```bash
+bash deploy/vps/deploy.sh --update
+```
+
 ### Option B — Transfert immédiat depuis votre PC (avant même de créer le repo GitHub)
 Sur votre PC Linux, dans `lucekeys-site/` (après avoir récupéré les artefacts firmware avec `bash scripts/fetch-firmware.sh --from-local ...` ou depuis la release) :
 
@@ -73,6 +78,8 @@ Copiez le dossier `deploy/vps/nginx-proxy/` sur le VPS (ex. dans `/tmp/lucekeys-
    ```bash
    sudo cp /tmp/lucekeys-site-nginx/lucekeys-site.http-bootstrap.conf /opt/aopilot-proxy/conf.d/lucekeys-site.conf
    docker exec aopilot-proxy-nginx-1 nginx -t && docker exec aopilot-proxy-nginx-1 nginx -s reload
+   # Ou via le helper depuis deploy/vps/ :
+   bash deploy.sh --bootstrap-http
    ```
 
 2. **Étape 2 — Obtenir le certificat Let's Encrypt couvrant `lucekeys.com` et `www.lucekeys.com` :**
@@ -85,11 +92,21 @@ Copiez le dossier `deploy/vps/nginx-proxy/` sur le VPS (ex. dans `/tmp/lucekeys-
    sudo cp /tmp/lucekeys-site-nginx/lucekeys-site.conf /opt/aopilot-proxy/conf.d/lucekeys-site.conf
    sudo cp /tmp/lucekeys-site-nginx/00-default-reject.conf /opt/aopilot-proxy/conf.d/00-default-reject.conf
    docker exec aopilot-proxy-nginx-1 nginx -t && docker exec aopilot-proxy-nginx-1 nginx -s reload
+   # Ou via le helper depuis deploy/vps/ (vérifie aussi les default_server existants) :
+   bash deploy.sh --install-proxy
    ```
 
 ---
 
 ## 5. Vérifications post-déploiement exactes
+
+### Vérification automatisée (recommandée)
+Depuis le dépôt `lucekeys-site` (vérifie redirections, `HTTP/2 200`, en-têtes `/flash`, artefacts `/firmware/`, certificat TLS, rejet SNI `00-default-reject.conf` et non-régression `app.lucekeys.com`) :
+```bash
+pnpm verify:vps
+# Ou en exigeant une version précise du manifeste firmware :
+bash scripts/verify-vps.sh --expected-version 0.3.0
+```
 
 ### HTTP, redirections canoniques & certificats
 ```bash
@@ -133,5 +150,5 @@ curl -6 -I https://app.lucekeys.com
 ### Test fonctionnel `/flash` (ESP Web Tools)
 1. Brancher un `ESP32-S3-DevKitC-1 N16R8` sur le port USB-C gauche marqué **`UART`** (`CP2102`).
 2. Ouvrir `https://lucekeys.com/flash` dans **Google Chrome** ou **Microsoft Edge** sur ordinateur.
-3. Vérifier l'affichage de la version (`v0.2.0`) et l'absence d'erreur dans la console DevTools (onglets Console & Network).
+3. Vérifier l'affichage de la version (`v0.3.0`) et l'absence d'erreur dans la console DevTools (onglets Console & Network).
 4. Cliquer **Installer le firmware LuceKeys sur ESP32-S3** et vérifier le démarrage du flashage WebSerial à l'offset `0x0`.

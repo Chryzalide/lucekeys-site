@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       firmware_tag:
-        description: 'Tag de release firmware dans Chryzalide/lucekeys (ex: v0.2.0)'
+        description: 'Tag de release firmware dans Chryzalide/lucekeys (ex: v0.3.0)'
         required: false
-        default: 'v0.2.0'
+        default: 'v0.3.0'
 
 permissions:
   contents: read
@@ -32,7 +32,7 @@ jobs:
       - name: Fetch ESP32-S3 firmware artifacts
         env:
           FIRMWARE_REPO: Chryzalide/lucekeys
-          FIRMWARE_TAG: ${{ github.event.inputs.firmware_tag || 'v0.2.0' }}
+          FIRMWARE_TAG: ${{ github.event.inputs.firmware_tag || 'v0.3.0' }}
           LUCEKEYS_RELEASE_TOKEN: ${{ secrets.LUCEKEYS_RELEASE_TOKEN }}
         run: bash scripts/fetch-firmware.sh
 

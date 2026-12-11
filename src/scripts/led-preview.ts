@@ -51,7 +51,7 @@ const PRESETS: Record<LedPreset['id'], LedPreset> = {
   acoustic: {
     id: 'acoustic',
     summary:
-      'Piano acoustique (droit ou à queue) + Safari iPadOS : le Mode 3 Micro (Phase 3/5) suit vos accords en 40–80 ms sans câble MIDI, avec pose LED non abrasive.',
+      'Piano acoustique (droit ou à queue) + Safari iPadOS : le Mode 3 Micro V1 (disponible sur app.lucekeys.com) suit vos accords en 40–80 ms sans câble MIDI, avec pose LED non abrasive.',
     ledMap: [
       { index: 4, state: 'ok' },
       { index: 8, state: 'ok' },

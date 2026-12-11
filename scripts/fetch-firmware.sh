@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
 FIRMWARE_REPO="${FIRMWARE_REPO:-Chryzalide/lucekeys}"
-FIRMWARE_TAG="${FIRMWARE_TAG:-v0.2.0}"
+FIRMWARE_TAG="${FIRMWARE_TAG:-v0.3.0}"
 TOKEN="${LUCEKEYS_RELEASE_TOKEN:-${GH_TOKEN:-}}"
 OUT_DIR="${OUT_DIR:-${ROOT_DIR}/public/firmware}"
 LOCAL_DIR=""
@@ -16,7 +16,7 @@ Usage: fetch-firmware.sh [options]
 
 Options:
   --repo <owner/name>   Dépôt source GitHub (défaut: Chryzalide/lucekeys)
-  --tag <tag>           Tag de release GitHub (défaut: v0.2.0)
+  --tag <tag>           Tag de release GitHub (défaut: v0.3.0)
   --out-dir <path>      Répertoire cible (défaut: public/firmware)
   --from-local <dir>    Copie hors-ligne depuis un dossier de build firmware local
   -h, --help            Affiche cette aide

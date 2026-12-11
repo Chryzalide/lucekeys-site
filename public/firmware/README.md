@@ -1,7 +1,7 @@
 # Artefacts Firmware (`public/firmware/`)
 
 Ce répertoire est volontairement **exclu de Git** (`.gitignore`) pour les fichiers binaires.
-Il est peuplé automatiquement lors du build CI/Docker (ou localement via `pnpm fetch-firmware`) avec les artefacts officiels de la GitHub Release `Chryzalide/lucekeys` (ex. `v0.2.0`) :
+Il est peuplé automatiquement lors du build CI/Docker (ou localement via `pnpm fetch-firmware`) avec les artefacts officiels de la GitHub Release `Chryzalide/lucekeys` (ex. `v0.3.0`) :
 
 - `lucekeys_merged.bin` — Image complète flashable à l'offset `0x0` via ESP Web Tools (`/flash`).
 - `manifest.json` — Manifeste ESP Web Tools généré par `Chryzalide/lucekeys/.github/workflows/release.yml` (`chipFamily: "ESP32-S3"`, `parts: [{ path: "lucekeys_merged.bin", offset: 0 }]`).
